@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<JUCERPROJECT id="wD4mXG" name="Aurora" projectType="audioplug" useAppConfig="0"
+              addUsingNamespaceToJuceHeader="0" jucerFormatVersion="1">
+  <MAINGROUP id="NiMKCE" name="Aurora">
+    <GROUP id="{E659AC23-AF24-A496-C3AA-D49198690DFB}" name="Source">
+      <GROUP id="{084BEBAA-EBA6-932B-9009-12AA95BE65E1}" name="dsp">
+        <FILE id="Y9g25R" name="fft.cpp" compile="1" resource="0" file="Source/dsp/fft.cpp"/>
+        <FILE id="Zb5qEM" name="fft.h" compile="0" resource="0" file="Source/dsp/fft.h"/>
+        <FILE id="a2rtPB" name="complex.cpp" compile="1" resource="0" file="Source/dsp/complex.cpp"/>
+        <FILE id="uy6f6y" name="complex.h" compile="0" resource="0" file="Source/dsp/complex.h"/>
+        <FILE id="wjbuWN" name="resynth.cpp" compile="1" resource="0" file="Source/dsp/resynth.cpp"/>
+        <FILE id="nc9smc" name="resynth.h" compile="0" resource="0" file="Source/dsp/resynth.h"/>
+        <FILE id="Ff5lrU" name="aurora.h" compile="0" resource="0" file="Source/dsp/aurora.h"/>
+      </GROUP>
+      <GROUP id="{618338BB-E1D6-D119-8BBA-38F952AA0E70}" name="ui">
+        <FILE id="ETnSxw" name="LM_slider.cpp" compile="1" resource="0" file="Source/ui/LM_slider.cpp"/>
+        <FILE id="PJAzum" name="LM_slider.h" compile="0" resource="0" file="Source/ui/LM_slider.h"/>
+        <FILE id="DRyg1P" name="PresetLoaderUI.cpp" compile="1" resource="0"
+              file="Source/ui/PresetLoaderUI.cpp"/>
+        <FILE id="oNFL3E" name="PresetLoaderUI.h" compile="0" resource="0"
+              file="Source/ui/PresetLoaderUI.h"/>
+      </GROUP>
+      <FILE id="ACDCPX" name="PluginProcessor.cpp" compile="1" resource="0"
+            file="Source/PluginProcessor.cpp"/>
+      <FILE id="Q6pOUd" name="PluginProcessor.h" compile="0" resource="0"
+            file="Source/PluginProcessor.h"/>
+      <FILE id="gHrjt0" name="PluginEditor.cpp" compile="1" resource="0"
+            file="Source/PluginEditor.cpp"/>
+      <FILE id="RpPrE1" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
+    </GROUP>
+  </MAINGROUP>
+  <MODULES>
+    <MODULE id="juce_audio_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_devices" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_formats" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_plugin_client" showAllCode="1" useLocalCopy="0"
+            useGlobalPath="1"/>
+    <MODULE id="juce_audio_processors" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_audio_utils" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_core" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_data_structures" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_events" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_graphics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_basics" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+    <MODULE id="juce_gui_extra" showAllCode="1" useLocalCopy="0" useGlobalPath="1"/>
+  </MODULES>
+  <JUCEOPTIONS JUCE_STRICT_REFCOUNTEDPOINTER="1" JUCE_VST3_CAN_REPLACE_VST2="0"/>
+  <EXPORTFORMATS>
+    <VS2022 targetFolder="Builds/VisualStudio2022">
+      <CONFIGURATIONS>
+        <CONFIGURATION isDebug="1" name="Debug" targetName="Aurora"/>
+        <CONFIGURATION isDebug="0" name="Release" targetName="Aurora"/>
+      </CONFIGURATIONS>
+      <MODULEPATHS>
+        <MODULEPATH id="juce_audio_basics" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_devices" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_formats" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_plugin_client" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_processors" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_audio_utils" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_core" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_data_structures" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_events" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_graphics" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_basics" path="C:/JUCE/modules"/>
+        <MODULEPATH id="juce_gui_extra" path="C:/JUCE/modules"/>
+      </MODULEPATHS>
+    </VS2022>
+  </EXPORTFORMATS>
+</JUCERPROJECT>

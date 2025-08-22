@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# Visual Studio Version 17
+
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Aurora - Standalone Plugin", "Aurora_StandalonePlugin.vcxproj", "{AB3384AF-7331-9D79-4A4B-2601D80D505E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C604D2DA-A148-FE92-339C-2699F3D17076} = {C604D2DA-A148-FE92-339C-2699F3D17076}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Aurora - VST3", "Aurora_VST3.vcxproj", "{7217D710-D4EF-BF1F-19CD-282BB184970F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C604D2DA-A148-FE92-339C-2699F3D17076} = {C604D2DA-A148-FE92-339C-2699F3D17076}
+		{63858D21-277B-9FDA-D2C8-3460B7D83EC9} = {63858D21-277B-9FDA-D2C8-3460B7D83EC9}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Aurora - Shared Code", "Aurora_SharedCode.vcxproj", "{C604D2DA-A148-FE92-339C-2699F3D17076}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Aurora - VST3 Manifest Helper", "Aurora_VST3ManifestHelper.vcxproj", "{63858D21-277B-9FDA-D2C8-3460B7D83EC9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7217D710-D4EF-BF1F-19CD-282BB184970F}.Debug|x64.ActiveCfg = Debug|x64
+		{7217D710-D4EF-BF1F-19CD-282BB184970F}.Debug|x64.Build.0 = Debug|x64
+		{7217D710-D4EF-BF1F-19CD-282BB184970F}.Release|x64.ActiveCfg = Release|x64
+		{7217D710-D4EF-BF1F-19CD-282BB184970F}.Release|x64.Build.0 = Release|x64
+		{AB3384AF-7331-9D79-4A4B-2601D80D505E}.Debug|x64.ActiveCfg = Debug|x64
+		{AB3384AF-7331-9D79-4A4B-2601D80D505E}.Debug|x64.Build.0 = Debug|x64
+		{AB3384AF-7331-9D79-4A4B-2601D80D505E}.Release|x64.ActiveCfg = Release|x64
+		{AB3384AF-7331-9D79-4A4B-2601D80D505E}.Release|x64.Build.0 = Release|x64
+		{C604D2DA-A148-FE92-339C-2699F3D17076}.Debug|x64.ActiveCfg = Debug|x64
+		{C604D2DA-A148-FE92-339C-2699F3D17076}.Debug|x64.Build.0 = Debug|x64
+		{C604D2DA-A148-FE92-339C-2699F3D17076}.Release|x64.ActiveCfg = Release|x64
+		{C604D2DA-A148-FE92-339C-2699F3D17076}.Release|x64.Build.0 = Release|x64
+		{63858D21-277B-9FDA-D2C8-3460B7D83EC9}.Debug|x64.ActiveCfg = Debug|x64
+		{63858D21-277B-9FDA-D2C8-3460B7D83EC9}.Debug|x64.Build.0 = Debug|x64
+		{63858D21-277B-9FDA-D2C8-3460B7D83EC9}.Release|x64.ActiveCfg = Release|x64
+		{63858D21-277B-9FDA-D2C8-3460B7D83EC9}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
