@@ -31,12 +31,8 @@ juce::AudioProcessorValueTreeState::ParameterLayout LModelAudioProcessor::create
 {
 	juce::AudioProcessorValueTreeState::ParameterLayout layout;
 
-	layout.add(std::make_unique<juce::AudioParameterFloat>("oddHarm", "oddHarm", 0, 1, 0.0));
-	layout.add(std::make_unique<juce::AudioParameterFloat>("evenHarm", "evenHarm", 0, 1, 0.0));
-	layout.add(std::make_unique<juce::AudioParameterFloat>("color", "color", 0, 1, 1.0));
-	layout.add(std::make_unique<juce::AudioParameterFloat>("dry", "dry", 0, 1, 1.0));
-	layout.add(std::make_unique<juce::AudioParameterFloat>("wet", "wet", 0, 1, 1.0));
-
+	layout.add(std::make_unique<juce::AudioParameterFloat>("color", "color", -1, 1, 1.0));
+	layout.add(std::make_unique<juce::AudioParameterFloat>("fb", "fb", 0, 1, 0.0));
 
 	return layout;
 }
@@ -157,12 +153,10 @@ void LModelAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::
 
 	float SampleRate = getSampleRate();
 
-	float oddHarm = *Params.getRawParameterValue("oddHarm");
-	float evenHarm = *Params.getRawParameterValue("evenHarm");
 	float color = *Params.getRawParameterValue("color");
-	float dry = *Params.getRawParameterValue("dry");
-	float wet = *Params.getRawParameterValue("wet");
+	float fb = *Params.getRawParameterValue("fb");
 	
+	aurora.SetColorAndFB(color, fb);
 	aurora.ProcessBlock(recbufl, recbufr, wavbufl, wavbufr, numSamples);
 }
 

@@ -145,8 +145,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\..\Source\dsp\fft.cpp"/>
-    <ClCompile Include="..\..\Source\dsp\complex.cpp"/>
-    <ClCompile Include="..\..\Source\dsp\resynth.cpp"/>
     <ClCompile Include="..\..\Source\ui\LM_slider.cpp"/>
     <ClCompile Include="..\..\Source\ui\PresetLoaderUI.cpp"/>
     <ClCompile Include="..\..\Source\PluginProcessor.cpp"/>
@@ -2837,7 +2835,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Source\dsp\fft.h"/>
-    <ClInclude Include="..\..\Source\dsp\complex.h"/>
     <ClInclude Include="..\..\Source\dsp\resynth.h"/>
     <ClInclude Include="..\..\Source\dsp\aurora.h"/>
     <ClInclude Include="..\..\Source\ui\LM_slider.h"/>

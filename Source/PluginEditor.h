@@ -32,11 +32,8 @@ private:
 	// access the processor object that created it.
 	LModelAudioProcessor& audioProcessor;
 
-	LMKnob K_OddHarm;
-	LMKnob K_EvenHarm;
+	LMKnob K_FB;
 	LMKnob K_Color;
-	LMKnob K_Dry;
-	LMKnob K_Wet;
 	
 	juce::ComponentBoundsConstrainer constrainer;  // ÓÃÓÚÉèÖÃ¿í¸ß±ÈÀý
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LModelAudioProcessorEditor)

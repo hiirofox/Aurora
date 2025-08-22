@@ -679,12 +679,6 @@
     <ClCompile Include="..\..\Source\dsp\fft.cpp">
       <Filter>Aurora\Source\dsp</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\Source\dsp\complex.cpp">
-      <Filter>Aurora\Source\dsp</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\Source\dsp\resynth.cpp">
-      <Filter>Aurora\Source\dsp</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\Source\ui\LM_slider.cpp">
       <Filter>Aurora\Source\ui</Filter>
     </ClCompile>
@@ -3553,9 +3547,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Source\dsp\fft.h">
-      <Filter>Aurora\Source\dsp</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\Source\dsp\complex.h">
       <Filter>Aurora\Source\dsp</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source\dsp\resynth.h">

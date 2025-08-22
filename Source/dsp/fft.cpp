@@ -36,7 +36,7 @@ void fft_f32(complex_f32_t* a, int n, int inv)
 	}
 }*/
 
-void fft_f32(complex_f32_t* a, int n, int inv)
+void fft_f32(float* are, float* aim, int n, int inv)
 {
 	for (int i = 1, j = 0; i < n - 1; ++i)
 	{
@@ -44,18 +44,20 @@ void fft_f32(complex_f32_t* a, int n, int inv)
 			;
 		if (i < j)
 		{
-			complex_f32_t tmp = a[i];
-			a[i] = a[j];
-			a[j] = tmp;
+			float tmp = are[i];
+			are[i] = are[j];
+			are[j] = tmp;
+			tmp = aim[i];
+			aim[i] = aim[j];
+			aim[j] = tmp;
 		}
 	}
 
-	complex_f32_t t;
 	int p1, p2;
 	for (int m = 2; m <= n; m <<= 1)
 	{
 		float wm_re = cosf(2.0f * M_PI / m);
-		float wm_im = sinf(2.0f * M_PI / m) * inv;
+		float wm_im = sinf(2.0f * M_PI / m) * -inv;
 
 		for (int k = 0; k < n; k += m)
 		{
@@ -67,14 +69,14 @@ void fft_f32(complex_f32_t* a, int n, int inv)
 			{
 				p2 = k + j;
 				// 计算 t = w * a[p2 + p1]
-				float t_re = w_re * a[p2 + p1].re - w_im * a[p2 + p1].im;
-				float t_im = w_re * a[p2 + p1].im + w_im * a[p2 + p1].re;
+				float t_re = w_re * are[p2 + p1] - w_im * aim[p2 + p1];
+				float t_im = w_re * aim[p2 + p1] + w_im * are[p2 + p1];
 
 				// 更新 a[p2] 和 a[p2 + p1]
-				a[p2 + p1].re = a[p2].re - t_re;
-				a[p2 + p1].im = a[p2].im - t_im;
-				a[p2].re += t_re;
-				a[p2].im += t_im;
+				are[p2 + p1] = are[p2] - t_re;
+				aim[p2 + p1] = aim[p2] - t_im;
+				are[p2] += t_re;
+				aim[p2] += t_im;
 
 				// 更新 w = w * wm
 				t_re = w_re * wm_re - w_im * wm_im;

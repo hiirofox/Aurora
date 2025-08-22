@@ -7,9 +7,6 @@
       <GROUP id="{084BEBAA-EBA6-932B-9009-12AA95BE65E1}" name="dsp">
         <FILE id="Y9g25R" name="fft.cpp" compile="1" resource="0" file="Source/dsp/fft.cpp"/>
         <FILE id="Zb5qEM" name="fft.h" compile="0" resource="0" file="Source/dsp/fft.h"/>
-        <FILE id="a2rtPB" name="complex.cpp" compile="1" resource="0" file="Source/dsp/complex.cpp"/>
-        <FILE id="uy6f6y" name="complex.h" compile="0" resource="0" file="Source/dsp/complex.h"/>
-        <FILE id="wjbuWN" name="resynth.cpp" compile="1" resource="0" file="Source/dsp/resynth.cpp"/>
         <FILE id="nc9smc" name="resynth.h" compile="0" resource="0" file="Source/dsp/resynth.h"/>
         <FILE id="Ff5lrU" name="aurora.h" compile="0" resource="0" file="Source/dsp/aurora.h"/>
       </GROUP>
