@@ -30,6 +30,7 @@ struct TableQuadOscs//还是打表快
 	inline float fast_cosf(float x)
 	{
 		//return costable[(unsigned short)(x * TableLen)];
+		
 		x = x * TableLen;
 		int pos = x;
 		float indexf = x - pos;
