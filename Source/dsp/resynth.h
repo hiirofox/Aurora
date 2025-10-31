@@ -7,34 +7,28 @@
 struct TableQuadOscs//还是打表快
 {
 	constexpr static int NumOscs = 2048;
-	constexpr static int TableLen = 65536;
+	constexpr static int TableLen = 512;
 	float dt[NumOscs] = { 0 }, phase[NumOscs] = { 0 };
 	float amp[NumOscs] = { 0 };
 	float fb[NumOscs] = { 0 };
 	float fbv = 0.171, color = 1.0;
 	float costable[TableLen + 1];
-	/*
-	bool enable[NumOscs] = { true };//是否启用
-	inline void SetState(int bin, bool state)
-	{
-		enable[bin] = state;
-	}*/
 	inline void InitTabel()
 	{
 		for (int i = 0; i < TableLen; ++i)
 		{
 			costable[i] = cosf((float)i * 2.0 * M_PI / TableLen);
 		}
-		costable[65536] = costable[0];
+		costable[TableLen] = costable[0];
 	}
 	inline float fast_cosf(float x)
 	{
-		//return costable[(unsigned short)(x * TableLen)];
-		
+		//return costable[(x * TableLen)&(TableLen-1)];
+
 		x = x * TableLen;
 		int pos = x;
 		float indexf = x - pos;
-		pos = (unsigned short)pos;
+		pos = pos & (TableLen - 1);
 		//linear interpolation
 		return costable[pos] + (costable[pos + 1] - costable[pos]) * indexf;
 	}
@@ -58,8 +52,6 @@ struct TableQuadOscs//还是打表快
 		float sum = 0;
 		for (int i = 0; i < numBins; ++i)
 		{
-			//if (enable[i])//是否启用
-			//{
 			float fbv0 = fb[i] * fbv;
 			float fbv1 = fbv0 > 0 ? fbv0 : 0;
 			float fbv2 = fbv0 - fbv1;
@@ -68,7 +60,6 @@ struct TableQuadOscs//还是打表快
 			//sum += (phase[i] * 2.0 - 1.0) * amp[i];
 			phase[i] += dt[i];
 			phase[i] -= (int)phase[i];
-			//}
 		}
 		return sum;
 	}
@@ -87,9 +78,14 @@ class Resynth
 
 private:
 	constexpr static int FFTSize = 4096;
-	constexpr static int numOsc = 0.036 * FFTSize;
+	constexpr static float toneRangeK = 0.036;
+	constexpr static int numOsc = toneRangeK * FFTSize;
+	float SampleRate = 48000;
+	int minTone = 72 - 12;
+	int numTones = logf(SampleRate * toneRangeK) / logf(2.0) * 12.0 - 12.0 - minTone;
+
 	int windowSize = FFTSize;
-	int hopSize = FFTSize / 4;
+	int hopSize = FFTSize / 3;
 
 	float inbuf[FFTSize];
 	float fftdatre1[FFTSize];
@@ -113,11 +109,18 @@ private:
 	}
 
 	float lastphase[FFTSize / 2] = { 0 };
-	TableQuadOscs oscs;
+	TableQuadOscs oscs1;
+	TableQuadOscs oscs2;//unison
 
 	float amp[FFTSize / 2] = { 0 };//幅度值
 	float lastAmp[FFTSize / 2] = { 0 };//上次的幅度值
 	float mixv = 0.0, mixdt = 0.0;
+
+	float unisonv = 1.01;
+	float attackv = 1.0, releasev = 0.1;
+
+	float sumFreqs[2848];//2048肯定够
+	float sumMags[2048];
 
 protected:
 	inline float warp_pi(float x)
@@ -128,10 +131,17 @@ protected:
 	}
 	void ProcessSTFT(float* rev1, float* imv1, int numBins, int hopSize)
 	{
+
 		for (int j = 0; j < numBins; ++j)
 		{
 			lastAmp[j] = amp[j];
-			amp[j] = 0;
+			//amp[j] = 0;
+		}
+
+		for (int j = 0; j < numTones; ++j)
+		{
+			sumFreqs[j] = 0.0f;
+			sumMags[j] = 0.0f;
 		}
 
 		for (int j = 1; j < numBins; ++j)
@@ -141,38 +151,49 @@ protected:
 			float dt = theta - lastphase[j];
 			lastphase[j] = theta;
 
-			float wl = warp_pi(dt + (float)j * M_PI * hopSize / FFTSize * 2) / hopSize;
-			float fl = -wl / (2.0 * M_PI) * FFTSize + j;
-			fl = fl / FFTSize;
-
-			if (fl > 0.0 && fl < 1.0)
+			float w = warp_pi(dt + (float)j * M_PI * hopSize / FFTSize * 2) / hopSize;
+			float f = -w / (2.0 * M_PI) * FFTSize + j;
+			f = f / FFTSize;
+			/*
+			if (f > 0.0 && f < 1.0)
 			{
-				oscs.UpdataFreq(j, fl);
+				oscs.UpdataFreq(j, f);
 				amp[j] = mag;
 			}
 			else
 			{
 				amp[j] = 0;
+			}*/
+
+			float hz = f * SampleRate;
+			float tone = logf(hz) / logf(2.0) * 12.0 - 12.0;
+			if (tone > minTone && tone < numTones + minTone)
+			{
+				int bin = (int)(tone - minTone + 0.5);
+				sumFreqs[bin] += f * mag;
+				sumMags[bin] += mag;
 			}
 		}
-		/*
-		float suma = 0;
-		for (int j = 1; j < numBins; ++j)
+
+		for (int j = 0; j < numTones; ++j)
 		{
-			suma += amp[j];
+			float a = sumFreqs[j] / (sumMags[j] + 0.0000001);//bin的瞬时频率
+			float b = powf(2.0, ((float)j + minTone + 12.0 + 0.5) / 12.0) / SampleRate;//中心频率
+			//float mix = sumMags[j] / (sumMags[j] + amp[j] + 0.0000001) * 2.0;
+			//if (mix < 0.0)mix = 0.0;
+			//if (mix > 1.0)mix = 1.0;
+			//sumFreqs[j] = a * mix + b * (1.0 - mix);
+			sumFreqs[j] = b;
 		}
-		float limitv = suma / numBins * 0.5;
-		for (int j = 1; j < numBins; ++j)
+		for (int j = 0; j < numTones; ++j)
 		{
-			if (amp[j] < limitv)
-			{
-				oscs.SetState(j, false);//禁用
-			}
-			else
-			{
-				oscs.SetState(j, true);//启用
-			}
-		}*/
+			oscs1.UpdataFreq(j, sumFreqs[j] / unisonv);
+			oscs2.UpdataFreq(j, sumFreqs[j] * unisonv);
+			//amp[j] = sumMags[j];
+			//amp[j] += 0.05 * (sumMags[j] - amp[j]);
+			if (amp[j] < sumMags[j])amp[j] += attackv * (sumMags[j] - amp[j]);
+			else amp[j] += releasev * (sumMags[j] - amp[j]);
+		}
 
 		mixv = 0;
 		mixdt = 1.0 / hopSize;
@@ -184,8 +205,10 @@ public:
 		memset(fftdatim1, 0, sizeof(fftdatim1));
 		memset(lastphase, 0, sizeof(lastphase));
 		UpdataWindow();
-		oscs.InitTabel();
-		oscs.ResetPhase();
+		oscs1.InitTabel();
+		oscs1.ResetPhase();
+		oscs2.InitTabel();
+		oscs2.ResetPhase();
 	}
 	void SetWindowAndHop(float window, float hop)//window = 1.0,hop = 0.25 is good
 	{
@@ -195,10 +218,25 @@ public:
 	}
 	void SetColorAndFB(float color, float fbv)
 	{
-		oscs.color = color;
-		oscs.fbv = fbv;
+		oscs1.color = color;
+		oscs1.fbv = fbv;
+		oscs2.color = color;
+		oscs2.fbv = fbv;
 	}
-
+	void SetSampleRate(float sampleRate)
+	{
+		SampleRate = sampleRate;
+		numTones = logf(SampleRate * toneRangeK) / logf(2.0) * 12.0 - 12.0 - minTone;
+	}
+	void SetUnisonV(float unisonv)
+	{
+		this->unisonv = expf(unisonv / 100.0);
+	}
+	void SetAttackRelease(float attack, float release)
+	{
+		attackv = attack;
+		releasev = release;
+	}
 	int GetWindowSize() { return windowSize; }
 	int GetHopSize() { return hopSize; }
 	int GetFFTSize() { return FFTSize; }
@@ -227,28 +265,34 @@ public:
 
 				fft_f32(fftdatre1, fftdatim1, FFTSize, 1);//fft
 				ProcessSTFT(fftdatre1, fftdatim1, numOsc, hopSize);//analize
+				//ProcessSTFT(fftdatre1, fftdatim1, FFTSize / 2, hopSize);//analize
 			}
-
+			/*
 			//updata amp
-
 			for (int j = 0; j < numOsc; ++j)
 			{
 				float ampv = lastAmp[j] * (1.0 - mixv) + amp[j] * mixv;
 				oscs.UpdataAmp(j, ampv);
 			}
 			mixv += mixdt;
-
 			//resynth
-
-			float sum = 0;
-			/*
-			for (int j = 0; j < numOsc; ++j)
-			{
-				sum += oscs[j].Process();
-			}*/
-			sum = oscs.Process(numOsc);
+			float sum = oscs.Process(numOsc);
 			sum /= FFTSize / 2;
 			out1[i] = sum;
+			*/
+
+
+			for (int j = 0; j < numTones; ++j)
+			{
+				float ampv = lastAmp[j] + (amp[j] - lastAmp[j]) * mixv;
+				oscs1.UpdataAmp(j, ampv);
+				oscs2.UpdataAmp(j, ampv);
+			}
+			mixv += mixdt;
+			float sum = oscs1.Process(numTones) + oscs2.Process(numTones);
+			sum /= FFTSize / 2;
+			out1[i] = sum;
+
 		}
 	}
 };

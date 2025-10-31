@@ -32,6 +32,15 @@ LModelAudioProcessorEditor::LModelAudioProcessorEditor(LModelAudioProcessor& p)
 	K_Color.setText("Color");
 	K_Color.ParamLink(audioProcessor.GetParams(), "color");
 	addAndMakeVisible(K_Color);
+	K_UnisonV.setText("UnisonV");
+	K_UnisonV.ParamLink(audioProcessor.GetParams(), "unisonv");
+	addAndMakeVisible(K_UnisonV);
+	K_Attack.setText("Attack");
+	K_Attack.ParamLink(audioProcessor.GetParams(), "attack");
+	addAndMakeVisible(K_Attack);
+	K_Release.setText("Release");
+	K_Release.ParamLink(audioProcessor.GetParams(), "release");
+	addAndMakeVisible(K_Release);
 
 	startTimerHz(30);
 }
@@ -61,6 +70,9 @@ void LModelAudioProcessorEditor::resized()
 
 	K_FB.setBounds(32 + 64 * 0, 32 + 64 * 0, 64, 64);
 	K_Color.setBounds(32 + 64 * 1, 32 + 64 * 0, 64, 64);
+	K_UnisonV.setBounds(32 + 64 * 2, 32 + 64 * 0, 64, 64);
+	K_Attack.setBounds(32 + 64 * 3, 32 + 64 * 0, 64, 64);
+	K_Release.setBounds(32 + 64 * 4, 32 + 64 * 0, 64, 64);
 }
 
 void LModelAudioProcessorEditor::timerCallback()

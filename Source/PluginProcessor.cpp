@@ -33,6 +33,9 @@ juce::AudioProcessorValueTreeState::ParameterLayout LModelAudioProcessor::create
 
 	layout.add(std::make_unique<juce::AudioParameterFloat>("color", "color", -1, 1, 1.0));
 	layout.add(std::make_unique<juce::AudioParameterFloat>("fb", "fb", 0, 1, 0.0));
+	layout.add(std::make_unique<juce::AudioParameterFloat>("unisonv", "unisonv", 0, 1, 0.0));
+	layout.add(std::make_unique<juce::AudioParameterFloat>("attack", "attack", 0, 1, 1.0));
+	layout.add(std::make_unique<juce::AudioParameterFloat>("release", "release", 0, 1, 1.0));
 
 	return layout;
 }
@@ -155,7 +158,13 @@ void LModelAudioProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::
 
 	float color = *Params.getRawParameterValue("color");
 	float fb = *Params.getRawParameterValue("fb");
-	
+	float unisonv = *Params.getRawParameterValue("unisonv");
+	float attack = *Params.getRawParameterValue("attack");
+	float release = *Params.getRawParameterValue("release");
+
+	aurora.SetUnisonV(unisonv);
+	aurora.SetAttackRelease(attack, release);
+	aurora.SetSampleRate(SampleRate);
 	aurora.SetColorAndFB(color, fb);
 	aurora.ProcessBlock(recbufl, recbufr, wavbufl, wavbufr, numSamples);
 }

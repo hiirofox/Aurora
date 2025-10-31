@@ -34,6 +34,9 @@ private:
 
 	LMKnob K_FB;
 	LMKnob K_Color;
+	LMKnob K_UnisonV;
+	LMKnob K_Attack;
+	LMKnob K_Release;
 	
 	juce::ComponentBoundsConstrainer constrainer;  // ÓÃÓÚÉèÖÃ¿í¸ß±ÈÀý
 	JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LModelAudioProcessorEditor)

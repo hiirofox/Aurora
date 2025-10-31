@@ -10,6 +10,21 @@ public:
 	Aurora()
 	{
 	}
+	void SetUnisonV(float unisonv)
+	{
+		rsl.SetUnisonV(unisonv);
+		rsr.SetUnisonV(unisonv);
+	}
+	void SetAttackRelease(float attack, float release)
+	{
+		rsl.SetAttackRelease(attack, release);
+		rsr.SetAttackRelease(attack, release);
+	}
+	void SetSampleRate(float sampleRate)
+	{
+		rsl.SetSampleRate(sampleRate);
+		rsr.SetSampleRate(sampleRate);
+	}
 	void SetColorAndFB(float color, float fbv)
 	{
 		fbv *= 0.170;
